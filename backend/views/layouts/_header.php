@@ -4,30 +4,23 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 
+use backend\components\RbacHelper;
 use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
 use yii\helpers\Html;
 
-$items = [
-    [
-        'label' => 'Home',
-        'url' => ['/site/index'],
-    ],
-    [
-        'label' => 'Login',
-        'url' => ['/site/login'],
-        'visible' => Yii::$app->user->isGuest,
-    ],
-    [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username) . ')',
-        'url' => ['/site/logout'],
-        'linkOptions' => [
-            'data-method' => 'post',
-            'class' => 'logout',
+$items = RbacHelper::getDynamicMenu();
+$items = array_merge($items, [
+        [
+            'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username) . ')',
+            'url' => ['/site/logout'],
+            'linkOptions' => [
+                'data-method' => 'post',
+                'class' => 'logout',
+            ],
+            'visible' => !Yii::$app->user->isGuest,
         ],
-        'visible' => !Yii::$app->user->isGuest,
-    ],
-];
+    ]);
 ?>
 <header id="header">
     <?php NavBar::begin(
