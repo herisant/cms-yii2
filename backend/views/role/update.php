@@ -1,27 +1,27 @@
 <?php
 use yii\helpers\Html;
 
-$this->title = 'Atur Hak Akses Role: ' . $role->name;
+$this->title = 'Manage Permissions for Role: ' . $role->name;
 ?>
 <div class="role-update">
     <h1><?= Html::encode($this->title) ?></h1>
 
     <?= Html::beginForm() ?>
         <div class="mb-3">
-            <label class="form-label">Deskripsi Role</label>
+            <label class="form-label">Role Description</label>
             <?= Html::textInput('description', $role->description, ['class' => 'form-control']) ?>
         </div>
 
         <div class="mb-3">
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('.route-cb').forEach(c => c.checked = true)">Centang Semua</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('.route-cb').forEach(c => c.checked = false)">Hapus Semua</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('.route-cb').forEach(c => c.checked = true)">Select All</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.querySelectorAll('.route-cb').forEach(c => c.checked = false)">Clear All</button>
         </div>
 
         <table class="table table-bordered">
             <thead class="table-light">
                 <tr>
-                    <th width="200">Modul / Controller</th>
-                    <th>Hak Akses (Action / Route)</th>
+                    <th width="200">Module / Controller</th>
+                    <th>Permissions (Action / Route)</th>
                 </tr>
             </thead>
             <tbody>
@@ -47,7 +47,7 @@ $this->title = 'Atur Hak Akses Role: ' . $role->name;
             </tbody>
         </table>
 
-        <?= Html::submitButton('Simpan Hak Akses', ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Kembali', ['index'], ['class' => 'btn btn-secondary']) ?>
+        <?= Html::submitButton('Save Permissions', ['class' => 'btn btn-primary']) ?>
+        <?= Html::a('Back', ['index'], ['class' => 'btn btn-secondary']) ?>
     <?= Html::endForm() ?>
 </div>

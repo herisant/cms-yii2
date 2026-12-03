@@ -10,7 +10,7 @@ use common\models\User;
 
 class RoleController extends Controller
 {
-    // Daftar semua Role & User Assignment
+    // List all roles and user assignments
     public function actionIndex()
     {
         $auth = Yii::$app->authManager;
@@ -24,7 +24,7 @@ class RoleController extends Controller
         ]);
     }
 
-    // Buat Role Baru
+    // Create a new role
     public function actionCreate()
     {
         if (Yii::$app->request->isPost) {
@@ -37,22 +37,22 @@ class RoleController extends Controller
                 $role->description = $description;
                 $auth->add($role);
 
-                Yii::$app->session->setFlash('success', "Role '{$name}' berhasil dibuat.");
+                Yii::$app->session->setFlash('success', "Role '{$name}' was created successfully.");
                 return $this->redirect(['update', 'name' => $name]);
             }
-            Yii::$app->session->setFlash('error', 'Nama role kosong atau sudah ada.');
+            Yii::$app->session->setFlash('error', 'The role name is empty or already exists.');
         }
 
         return $this->render('create');
     }
 
-    // Atur Matriks Checkbox Hak Akses per Role
+    // Configure the permissions assigned to a role
     public function actionUpdate($name)
     {
         $auth = Yii::$app->authManager;
         $role = $auth->getRole($name);
         if (!$role) {
-            throw new NotFoundHttpException('Role tidak ditemukan.');
+            throw new NotFoundHttpException('Role not found.');
         }
 
         if (Yii::$app->request->isPost) {
@@ -60,7 +60,7 @@ class RoleController extends Controller
             $role->description = Yii::$app->request->post('description', $role->description);
             $auth->update($name, $role);
 
-            // Reset semua child permission milik role ini lalu isi ulang sesuai centangan
+            // Replace the role's permissions with the selected routes
             $auth->removeChildren($role);
 
             foreach ($selectedRoutes as $route) {
@@ -72,7 +72,7 @@ class RoleController extends Controller
                 $auth->addChild($role, $permission);
             }
 
-            Yii::$app->session->setFlash('success', "Hak akses role '{$name}' berhasil diperbarui.");
+            Yii::$app->session->setFlash('success', "Permissions for role '{$name}' were updated successfully.");
             return $this->refresh();
         }
 
@@ -86,7 +86,7 @@ class RoleController extends Controller
         ]);
     }
 
-    // Hapus Role
+    // Delete a role
     public function actionDelete($name)
     {
         if (Yii::$app->request->isPost && $name !== 'admin') {
@@ -94,13 +94,13 @@ class RoleController extends Controller
             $role = $auth->getRole($name);
             if ($role) {
                 $auth->remove($role);
-                Yii::$app->session->setFlash('success', "Role '{$name}' dihapus.");
+                Yii::$app->session->setFlash('success', "Role '{$name}' was deleted.");
             }
         }
         return $this->redirect(['index']);
     }
 
-    // Ubah Role milik User
+    // Change a user's role
     public function actionAssignUser()
     {
         if (Yii::$app->request->isPost) {
@@ -116,7 +116,7 @@ class RoleController extends Controller
                     $auth->assign($role, $userId);
                 }
             }
-            Yii::$app->session->setFlash('success', 'Role user berhasil diperbarui.');
+            Yii::$app->session->setFlash('success', "The user's role was updated successfully.");
         }
         return $this->redirect(['index']);
     }
